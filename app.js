@@ -43,11 +43,10 @@ loginForm.addEventListener("submit", async (event) => {
     message.textContent =
       `Bem-vindo(a), ${profile.nome}! Perfil: ${profile.perfil}.`;
 
-  } catch (error) {
+    } catch (error) {
     message.style.color = "#fca5a5";
-    message.textContent =
-      "Não foi possível entrar. Confira seu e-mail e senha.";
-    console.error("Erro de login:", error.message);
+    message.textContent = "Erro: " + error.message;
+    console.error("Erro de login:", error);
 
   } finally {
     loginButton.disabled = false;
