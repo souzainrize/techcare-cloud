@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="login-container">
+
+  <!-- TELA DE LOGIN -->
+  <main class="login-container" id="loginSection">
     <section class="login-card">
       <div class="brand">
         <span class="brand-icon">TC</span>
@@ -20,27 +22,16 @@
 
       <form id="loginForm">
         <label for="email">E-mail</label>
-        <input
-          type="email"
-          id="email"
+        <input type="email" id="email"
           placeholder="seu@email.com"
-          autocomplete="email"
-          required
-        >
+          autocomplete="email" required>
 
         <label for="password">Senha</label>
-        <input
-          type="password"
-          id="password"
+        <input type="password" id="password"
           placeholder="Digite sua senha"
-          autocomplete="current-password"
-          required
-        >
+          autocomplete="current-password" required>
 
-        <button type="submit" id="loginButton">
-          Entrar
-        </button>
-
+        <button type="submit" id="loginButton">Entrar</button>
         <p id="message" role="status" aria-live="polite"></p>
       </form>
 
@@ -51,7 +42,108 @@
     </section>
   </main>
 
+  <!-- PAINEL PRINCIPAL -->
+  <main id="dashboard" hidden>
+    <header class="dashboard-header">
+      <div class="brand">
+        <span class="brand-icon">TC</span>
+        <h1>TechCare <span>Cloud</span></h1>
+      </div>
+
+      <div class="user-area">
+        <span id="userName">Usuário</span>
+        <span id="userRole">Perfil</span>
+        <button id="logoutButton" type="button">Sair</button>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <section class="welcome-section">
+        <h2>Painel de controle</h2>
+        <p>Acompanhe os chamados de suporte técnico.</p>
+      </section>
+
+      <!-- INDICADORES -->
+      <section class="stats-grid" aria-label="Resumo dos chamados">
+        <article class="stat-card">
+          <span>Total de chamados</span>
+          <strong id="totalTickets">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Abertos</span>
+          <strong id="openTickets">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Em atendimento</span>
+          <strong id="progressTickets">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Concluídos</span>
+          <strong id="completedTickets">0</strong>
+        </article>
+      </section>
+
+      <!-- NOVO CHAMADO -->
+      <section class="panel-card">
+        <h2>Abrir novo chamado</h2>
+
+        <form id="newTicketForm">
+          <label for="ticketTitle">Título</label>
+          <input type="text" id="ticketTitle"
+            maxlength="120" required
+            placeholder="Ex.: Problema no computador">
+
+          <label for="ticketDescription">Descrição</label>
+          <textarea id="ticketDescription"
+            rows="4" required
+            placeholder="Descreva o problema..."></textarea>
+
+          <label for="ticketCategory">Categoria</label>
+          <select id="ticketCategory" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Rede">Rede</option>
+            <option value="Outros">Outros</option>
+          </select>
+
+          <label for="ticketPriority">Prioridade</label>
+          <select id="ticketPriority" required>
+            <option value="Baixa">Baixa</option>
+            <option value="Média" selected>Média</option>
+            <option value="Alta">Alta</option>
+          </select>
+
+          <button type="submit" id="ticketButton">
+            Criar chamado
+          </button>
+
+          <p id="ticketMessage" role="status"></p>
+        </form>
+      </section>
+
+      <!-- GRÁFICO -->
+      <section class="panel-card">
+        <h2>Visão geral dos chamados</h2>
+        <canvas id="ticketsChart"
+          aria-label="Gráfico de chamados por status"></canvas>
+      </section>
+
+      <!-- LISTA DE CHAMADOS -->
+      <section class="panel-card">
+        <h2>Chamados registrados</h2>
+        <div id="ticketsList">
+          <p>Carregando chamados...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
