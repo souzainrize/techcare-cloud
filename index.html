@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechCare Cloud - Sistema de chamados de suporte técnico">
+  <title>TechCare Cloud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-container">
+    <section class="login-card">
+      <div class="brand">
+        <span class="brand-icon">TC</span>
+        <h1>TechCare <span>Cloud</span></h1>
+      </div>
+
+      <p class="subtitle">Central de suporte técnico</p>
+
+      <form id="loginForm">
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          Entrar
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <footer>
+        <p>TechCare Cloud © 2026</p>
+        <small>Gerenciamento inteligente de chamados</small>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
