@@ -1,5 +1,5 @@
 
-const SUPABASE_URL = "COLOQUE_SUA_URL_AQUI";
+const SUPABASE_URL = "https://jkcxlbnluujdcsiflwyv.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "COLOQUE_SUA_CHAVE_PUBLICA_AQUI";
 
 const supabaseClient = window.supabase.createClient(
